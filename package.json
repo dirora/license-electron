@@ -1,0 +1,45 @@
+{
+  "name": "@dirora/license-electron",
+  "version": "1.0.0",
+  "description": "Dirora software licensing for Electron apps: licence checks, sign-in, trials, floating seats, offline files and verified updates in the main process, with a safe renderer API.",
+  "license": "MIT",
+  "homepage": "https://github.com/dirora/license-electron#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dirora/license-electron.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dirora/license-electron/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    },
+    "./preload": {
+      "types": "./dist/preload.d.ts",
+      "default": "./dist/preload.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@dirora/license": "^1.0.0"
+  },
+  "peerDependencies": {
+    "electron": ">=28"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Licence</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'"></head>
+<body style="font-family: system-ui; padding: 24px">
+  <h1 id="status">Checking licence…</h1>
+  <p id="code"></p>
+  <input id="key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" style="width: 100%">
+  <p>
+    <button id="activate">Activate</button>
+    <button id="signin">Sign in</button>
+    <button id="trial">Start free trial</button>
+  </p>
+  <script>
+    const show = (v) => {
+      document.getElementById("status").textContent = v.canRun
+        ? `Licensed (${v.licenseType}${v.licenseType === "trial" ? `, ${v.trialDaysLeft} days left` : ""})`
+        : `Not licensed${v.errorCode ? ` (${v.errorCode})` : ""}`;
+    };
+    const run = async (p) => { const r = await p; show(r.ok ? r.value : { canRun: false, errorCode: r.errorCode }); };
+    window.diroraLicense.state().then(show);
+    window.diroraLicense.onChange(show);
+    window.diroraLicense.onSignInCode((c) => { document.getElementById("code").textContent = `Approve code ${c.userCode} in your browser`; });
+    document.getElementById("activate").onclick = () => run(window.diroraLicense.activate(document.getElementById("key").value));
+    document.getElementById("signin").onclick = () => run(window.diroraLicense.signIn());
+    document.getElementById("trial").onclick = () => run(window.diroraLicense.startTrial());
+  </script>
+</body>
+</html>
