@@ -20,6 +20,7 @@ You need three values from your shop's admin:
 | **Tenant** | Your shop's subdomain (`your-shop` in `your-shop.dirora.com`) or its id. |
 | **Public key** | The Licences page, *public key* panel: 64 hex characters. |
 | **Product id** | The product's page; trials and sign-in need it. |
+| **SKU** (optional) | Instead of the product id for sign-in: pass `sku`. It stays the same when the shop renames the product, and a licence on any plan of the product signs in. The licence view's `sku` says which plan the licence is on now. |
 
 Put the public key in your app's source. Never download it at run time: the key is what proves an answer came from your shop.
 

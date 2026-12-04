@@ -9,6 +9,7 @@
  *   tenant: "your-shop",
  *   publicKeyHex: "79b5…",
  *   productId: "…",                       // trials and sign-in
+ *   // or sku: "…" — sign-in by SKU (stays the same when the product is renamed)
  *   buildDate: new Date("2026-11-01T00:00:00Z"),
  * });
  * app.whenReady().then(async () => {
@@ -78,6 +79,7 @@ function viewOf(state: State | null, client: Client, errorCode: string | null = 
     licenseType: p?.license_type ?? null,
     licenseModel: p?.license_model ?? null,
     auth: p?.auth ?? null,
+    sku: p?.sku ?? null,
     features: p?.features ?? [],
     updatesUntil: p?.updates_until ?? null,
     supportUntil: p?.support_until ?? null,

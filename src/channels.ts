@@ -25,6 +25,8 @@ export interface LicenceView {
   licenseType: string | null; // perpetual | subscription | trial
   licenseModel: string | null; // node_locked | floating
   auth: string | null; // key | user
+  /** SKU of the licence's current plan; null when the product has none. */
+  sku: string | null;
   features: string[];
   updatesUntil: string | null;
   supportUntil: string | null;

@@ -19,7 +19,7 @@ function fakeApi({ floating = false } = {}) {
   const token = (fp, nonce, auth = "key") => {
     const now = Date.now(), valid = floating ? 600e3 : 48 * 3600e3;
     return signObj({ v: 2, status: "valid", machine_fingerprint: fp, nonce, updates_policy: "lifetime", features: ["pro"],
-      license_model: floating ? "floating" : "node_locked", auth, issued_at: new Date(now).toISOString(),
+      license_model: floating ? "floating" : "node_locked", auth, sku: "PLAN-PRO", issued_at: new Date(now).toISOString(),
       checkin_after: new Date(now + valid / 2).toISOString(), valid_until: new Date(now + valid).toISOString() });
   };
   api.server = createServer((req, res) => {
@@ -33,7 +33,7 @@ function fakeApi({ floating = false } = {}) {
         return send(200, { data: token(body.machine_fingerprint, body.nonce, body.activation_secret ? "user" : "key") });
       }
       if (req.url === "/deactivate") { api.released++; return send(200, { data: {} }); }
-      if (req.url === "/device/start") { api.deviceFp = body.machine_fingerprint; return send(200, { data: { device_code: "d", user_code: "ABCD-EFGH", verification_url: "https://shop/account/device?code=ABCD-EFGH", expires_in: 60, interval: 0 } }); }
+      if (req.url === "/device/start") { api.deviceFp = body.machine_fingerprint; api.signInFor = [body.product_id, body.sku]; return send(200, { data: { device_code: "d", user_code: "ABCD-EFGH", verification_url: "https://shop/account/device?code=ABCD-EFGH", expires_in: 60, interval: 0 } }); }
       if (req.url === "/device/poll") {
         if (!api.approved) { api.approved = true; return send(200, { data: { status: "pending" } }); }
         return send(200, { data: { status: "approved", activation_secret: "secret-1", token: token(api.deviceFp, body.nonce, "user") } });
@@ -96,7 +96,7 @@ test("sign-in opens the page and stores the sign-in", async () => {
   const { el, close } = await setup();
   try {
     const r = await el.invoke(CH.signIn);
-    assert.ok(r.ok && r.value.signedIn && r.value.auth === "user");
+    assert.ok(r.ok && r.value.signedIn && r.value.auth === "user" && r.value.sku === "PLAN-PRO");
     assert.deepEqual(el.opened, ["https://shop/account/device?code=ABCD-EFGH"]);
     assert.ok(el.sent.some(([ch, v]) => ch === CH.signInCode && v.userCode === "ABCD-EFGH"));
   } finally { await close(); }
